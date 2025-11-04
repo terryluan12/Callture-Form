@@ -137,7 +137,7 @@ async def upload_to_drive(
             )
 
     except HttpError as error:
-        print(f"An error occurred: {error}")
+        print(f"An error occurred uploading to drive: {error}")
 
 
 def get_drive_folder(name=None, root_id=os.environ.get("ROOT_FOLDER_ID")):
@@ -177,7 +177,7 @@ def get_drive_folder(name=None, root_id=os.environ.get("ROOT_FOLDER_ID")):
         )
 
     except HttpError as error:
-        print(f"An error occurred: {error}")
+        print(f"An error occurred getting drive folder: {error}")
 
     return results["files"]
 
@@ -231,7 +231,7 @@ def create_folder(name, parent_id=os.environ.get("ROOT_FOLDER_ID")):
             .execute()
         )
     except HttpError as error:
-        print(f"An error occurred: {error}")
+        print(f"An error occurred creating a folder: {error}")
         file = None
     return file
 

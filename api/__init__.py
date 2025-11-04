@@ -149,3 +149,5 @@ def create_app():
             processResponse = process_info(line)
         return processResponse
     return app
+
+app = create_app()

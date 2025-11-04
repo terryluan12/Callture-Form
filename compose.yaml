@@ -1,0 +1,26 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flask_app
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      USERNAME: username
+      PASSWORD: password
+
+      # Google Drive variables
+      ROOT_FOLDER_ID: folder_id
+      DRIVE_ID: drive_id
+
+      # Site login variables
+      SITE_USERNAME: username
+      SITE_PASSWORD: password
+
+      # Flask variables
+      SECRET_KEY: secret_key
+      CALLTURE_DOWNLOAD_LIMIT: 10
+
+    mem_limit: 2g
